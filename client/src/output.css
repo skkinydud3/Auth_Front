@@ -1,0 +1,25 @@
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+.flex {
+  display: flex;
+}
+.h-screen {
+  height: 100vh;
+}
+.w-1\/6 {
+  width: calc(1/6 * 100%);
+}
+.w-full {
+  width: 100%;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.text-center {
+  text-align: center;
+}

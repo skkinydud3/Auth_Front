@@ -1,0 +1,69 @@
+<div class="roles-container">
+  <div class="header">
+    <h2>Gestión de Roles</h2>
+    <button class="btn btn-primary" (click)="showCreateForm()" [disabled]="loading">
+      Crear Rol
+    </button>
+  </div>
+
+  <!-- Formulario de Rol -->
+  <div class="form-container" *ngIf="showForm">
+    <div class="form-card">
+      <h3>Crear Nuevo Rol</h3>
+      <form [formGroup]="roleForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="name">Nombre del Rol:</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-control"
+            placeholder="Ej: Moderador, Editor, etc."
+            [class.error]="roleForm.get('name')?.invalid && roleForm.get('name')?.touched"
+          />
+          <div class="error-message" *ngIf="roleForm.get('name')?.invalid && roleForm.get('name')?.touched">
+            <span *ngIf="roleForm.get('name')?.errors?.['required']">El nombre del rol es requerido</span>
+            <span *ngIf="roleForm.get('name')?.errors?.['minlength']">El nombre debe tener al menos 2 caracteres</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="roleForm.invalid || loading">
+            {{ loading ? 'Creando...' : 'Crear Rol' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="cancelForm()" [disabled]="loading">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lista de Roles -->
+  <div class="roles-list">
+    <div class="loading" *ngIf="loading && !showForm">Cargando roles...</div>
+
+    <div class="roles-grid" *ngIf="!loading || showForm">
+      <div class="role-card" *ngFor="let role of roles; trackBy: trackByRoleId">
+        <div class="role-info">
+          <h4>{{ role.name }}</h4>
+          <p class="role-id">ID: {{ role.id }}</p>
+        </div>
+        <div class="role-actions">
+          <button 
+            class="btn btn-small btn-danger" 
+            (click)="deleteRole(role.id, role.name)" 
+            [disabled]="loading || role.name === 'Admin' || role.name === 'User'"
+            [title]="(role.name === 'Admin' || role.name === 'User') ? 'No se puede eliminar este rol del sistema' : 'Eliminar rol'"
+          >
+            Eliminar
+          </button>
+        </div>
+      </div>
+
+      <div class="no-roles" *ngIf="roles.length === 0">
+        No hay roles disponibles
+      </div>
+    </div>
+  </div>
+</div>

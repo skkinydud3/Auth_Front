@@ -1,0 +1,93 @@
+<div class="home-container">
+  <!-- Header con navegación -->
+  <header class="main-header">
+    <div class="header-content">
+      <h1 class="app-title">Sistema de Gestión</h1>
+      
+      <nav class="main-nav" *ngIf="currentUser">
+        <div class="nav-links">
+          <a class="nav-link active">Inicio</a>
+          <a class="nav-link" *ngIf="isAdmin" (click)="navigateToUsers()">Usuarios</a>
+          <a class="nav-link" *ngIf="isAdmin" (click)="navigateToRoles()">Roles</a>
+        </div>
+        
+        <div class="user-menu">
+          <div class="user-info">
+            <span class="user-name">{{ currentUser.fullName }}</span>
+            <div class="user-roles">
+              <span class="role-badge" *ngFor="let role of currentUser.roles">
+                {{ role }}
+              </span>
+            </div>
+          </div>
+          <button class="btn btn-outline" (click)="logout()">
+            Cerrar Sesión
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <div class="welcome-section">
+      <h2>¡Bienvenido, {{ currentUser?.fullName }}!</h2>
+      <p class="welcome-text">
+        Tienes acceso al sistema con los siguientes roles:
+      </p>
+      <div class="current-roles" *ngIf="currentUser">
+        <span class="role-badge large" *ngFor="let role of currentUser.roles">
+          {{ role }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Panel de administración para admins -->
+    <div class="admin-panel" *ngIf="isAdmin">
+      <h3>Panel de Administración</h3>
+      <p>Como administrador, tienes acceso a las siguientes funcionalidades:</p>
+      
+      <div class="admin-cards">
+        <div class="admin-card" (click)="navigateToUsers()">
+          <div class="card-icon">👥</div>
+          <h4>Gestión de Usuarios</h4>
+          <p>Crear, editar y eliminar usuarios del sistema. Asignar roles y permisos.</p>
+          <button class="btn btn-primary">Ir a Usuarios</button>
+        </div>
+
+        <div class="admin-card" (click)="navigateToRoles()">
+          <div class="card-icon">🔐</div>
+          <h4>Gestión de Roles</h4>
+          <p>Crear y eliminar roles del sistema. Definir permisos y accesos.</p>
+          <button class="btn btn-primary">Ir a Roles</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información general para usuarios normales -->
+    <div class="user-panel" *ngIf="!isAdmin">
+      <h3>Tu Dashboard</h3>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="card-icon">ℹ️</div>
+          <h4>Información de tu cuenta</h4>
+          <div class="account-details">
+            <p><strong>Email:</strong> {{ currentUser?.email }}</p>
+            <p><strong>Nombre:</strong> {{ currentUser?.fullName }}</p>
+            <p><strong>Roles activos:</strong></p>
+            <div class="roles-list">
+              <span class="role-badge" *ngFor="let role of currentUser?.roles">
+                {{ role }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <p>&copy; 2025 Sistema de Gestión. Todos los derechos reservados.</p>
+  </footer>
+</div>
